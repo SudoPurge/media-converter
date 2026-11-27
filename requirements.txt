@@ -1,0 +1,13 @@
+# Media Converter — dependencias
+# FFmpeg/ffprobe devem estar instalados no sistema e no PATH.
+
+# Core
+Pillow>=10.0.0
+
+# Opcional
+# tkinterdnd2>=0.3.0       # drag-and-drop de arquivos
+# pillow-heif>=0.16.0      # suporte a HEIC/HEIF (futuro)
+# pillow-avif-plugin>=1.4  # suporte a AVIF (futuro)
+
+# Packaging (opcional)
+# pyinstaller>=6.0.0
