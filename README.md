@@ -1,34 +1,42 @@
 # Media Converter
 
-Ferramenta desktop **gratuita e 100% offline** para converter **imagens, vídeos e
-áudios** entre vários formatos/codecs, com níveis de qualidade e modo avançado.
+Free, **100% offline** desktop tool to convert **images, videos and audio**
+between many formats/codecs, with quality presets and an advanced mode.
 
-- Python 3.10+ + Tkinter (tema `clam`), i18n pt/en/es
-- Motor: FFmpeg/ffprobe (binário externo) + Pillow (imagens)
-- Conversão em lote com fila, progresso por arquivo, cancelamento e som ao concluir
-- Aceleração por GPU (NVENC/AMF/QSV/VAAPI/Vulkan) quando disponível
+- Python 3.10+ + Tkinter (`clam` theme), i18n (pt/en/es)
+- Engine: FFmpeg/ffprobe (external binary) + Pillow (images)
+- Batch conversion with per-file progress, cancellation and a finish sound
+- GPU acceleration (NVENC/AMF/QSV/VAAPI/Vulkan) when available
 
-## Recursos
+## Screenshots
 
-- Modo fácil: formato, preset (Minimo / Recomendado / Superior / Original), codec, resolução/FPS (vídeo), pasta de saída, GPU, som ao concluir.
-- Modo avançado: codec, container, resolução/FPS custom, CRF/CBR, bitrate, preset de velocidade, pixel format, perfil H.264, áudio (codec/bitrate/sample rate/canais), imagem (qualidade/resize/metadados).
-- UI adaptativa: mostra apenas seções relevantes por tipo de arquivo (imagem/áudio/vídeo).
-- Aviso ao converter para resolução/FPS maior que o original (upscale sem ganho).
-- Detecção real de encoders GPU (evita oferecer AMF/QSV em máquinas NVIDIA, etc.).
-- Normalização automática de bitrate (número puro vira `k`).
-- Log do comando FFmpeg (`CMD:`) para depuração.
+![Media Converter](assets/screenshot.png)
 
-## Requisitos
+## Features
+
+- Easy mode: format, quality preset (Minimo / Recomendado / Superior / Original),
+  codec, resolution/FPS (video), output folder, GPU toggle, finish sound.
+- Advanced mode: codec, container, custom resolution/FPS, CRF/CBR, bitrate, speed
+  preset, pixel format, H.264 profile, audio (codec/bitrate/sample rate/channels),
+  image (quality/resize/metadata).
+- Adaptive UI: only relevant sections are shown per file type (image/audio/video).
+- Warning when converting to a resolution/FPS higher than the source (upscale
+  without real quality gain).
+- Real GPU encoder detection (avoids offering AMF/QSV on NVIDIA-only machines).
+- Automatic bitrate normalization (bare numbers become `k`).
+- FFmpeg command logging (`CMD:`) for debugging.
+
+## Requirements
 
 - Python 3.10+
-- FFmpeg instalado e no PATH (https://ffmpeg.org/download.html)
+- FFmpeg installed and on PATH (https://ffmpeg.org/download.html)
   - Windows: `winget install Gyan.FFmpeg`
   - macOS: `brew install ffmpeg`
-  - Linux: `sudo apt install ffmpeg` (ou equivalente)
+  - Linux: `sudo apt install ffmpeg` (or equivalent)
 
-Sem FFmpeg, apenas a conversão de imagens funciona.
+Without FFmpeg, only image conversion works.
 
-## Instalação (desenvolvimento)
+## Installation (development)
 
 ```bash
 cd media-converter
@@ -36,7 +44,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Empacotamento (PyInstaller)
+## Packaging (PyInstaller)
 
 ```bash
 pip install pyinstaller
@@ -44,13 +52,13 @@ pyinstaller --noconfirm --windowed --name "MediaConverter" --add-data "app;app" 
 pyinstaller --noconfirm --windowed --name "MediaConverter" --add-data "app:app" main.py    # macOS/Linux
 ```
 
-Saída em `dist/MediaConverter/`. Para builds automatizados (Windows/macOS/Linux), veja
-`.github/workflows/build.yml` (dispara em tags `v*` ou manualmente).
+Output in `dist/MediaConverter/`. Automated builds (Windows/macOS/Linux) are
+provided by `.github/workflows/build.yml` (triggered by `v*` tags or manually).
 
-## Estrutura
+## Project layout
 
-Ver `PLAN.md`.
+See `PLAN.md`.
 
-## Licença
+## License
 
-MIT — veja `LICENSE`.
+MIT — see `LICENSE`.
