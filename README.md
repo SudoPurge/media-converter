@@ -10,7 +10,7 @@ between many formats/codecs, with quality presets and an advanced mode.
 
 ## Screenshots
 
-![Media Converter](assets/screenshot.png)
+![Media Converter](assets/screenshot-main.png)
 
 ## Features
 
